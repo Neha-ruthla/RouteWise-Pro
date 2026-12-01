@@ -1,43 +1,240 @@
-# RouteWise Pro – Courier Operations & Route Optimization
+# 🚚 RouteWise Pro – Smart Courier Tracking & Route Optimization System
 
-## Included
-- SQLite persistence for parcels, locations and weighted roads.
-- Parcel creation/deletion and delivery status lifecycle.
-- Editable location network using latitude/longitude.
-- Interactive OpenStreetMap/Leaflet map with location pins and optimized route overlay.
-- Courier GPS sharing using browser Geolocation API (foreground page, permission required).
-- Simulated courier movement for offline/presentation demonstrations.
-- Merge Sort, 0/1 Knapsack, Dijkstra and Nearest Neighbour.
-- Fresh local performance benchmarks.
-- Optional Google Routes API traffic-aware route endpoint.
+<p align="center">
+  <b>A Smart, Algorithm-Based Courier Management and Route Optimization Platform</b>
+</p>
 
-## Windows / VS Code setup
-1. Extract the ZIP and open `RouteWise_Pro_Tracking` in VS Code.
-2. Terminal:
-   `python -m venv venv`
-   `venv\\Scripts\\activate`
-   `pip install -r requirements.txt`
-   `copy .env.example .env`
-   `python app.py`
-3. Visit `http://127.0.0.1:5000`.
+<p align="center">
+  🌐 **Live Website:** https://routewise-pro.onrender.com
+  <br/>
+  💻 **GitHub Repository:** https://github.com/Neha-ruthla/RouteWise-Pro
+</p>
 
-Database is auto-created at `data/routewise.db`.
+---
 
-## Real GPS
-Open the app on the courier's phone using a secure HTTPS URL (or localhost for local testing), click **Start real GPS sharing**, and allow location permission. The page must remain open; browser/device background restrictions can pause updates. This is not silent/background tracking. For a remote dispatcher, deploy behind HTTPS and add authentication/authorization before exposing it publicly.
+## 📌 Project Overview
 
-## Real traffic
-The `/api/traffic-route` endpoint uses Google Routes API with `TRAFFIC_AWARE`. To enable:
-- Create a Google Cloud project.
-- Enable Routes API and configure billing/restrictions.
-- Put the API key in `.env` as `GOOGLE_MAPS_API_KEY=your_key`.
-- Restart Flask.
-The endpoint accepts JSON `origin` and `destination` objects, each with numeric `lat` and `lng`. The current dashboard local Dijkstra optimizer still uses manually entered weighted roads; connecting traffic API results into the optimization graph is a further integration step, not automatic in this release.
+**RouteWise Pro** is a web-based courier tracking and route optimization application developed using Python and Flask. It aims to make courier delivery management smarter, more organized, and efficient through the application of Data Structures and Algorithms.
 
-## Honest project scope
-- Map base layer is OpenStreetMap; internet is needed for map tiles.
-- Browser GPS is real device location only when permission is granted and the page is active.
-- Demo GPS is simulated and must be described as simulated.
-- Traffic-aware API endpoint is optional and requires the user's own Google API key and billing. It is not active without configuration.
-- No user login, role-based access, production security, automatic courier dispatch, push notifications, or guaranteed background tracking.
-- Nearest Neighbour is a greedy heuristic, not guaranteed globally optimal.
+The system provides an interactive map-based interface where users can manage delivery locations, add and track parcels, monitor courier movement, and calculate optimized delivery routes.
+
+It integrates multiple algorithmic techniques to improve delivery planning, reduce unnecessary travel distance, and support efficient courier management.
+
+## 🎯 Project Objectives
+
+- To develop a smart courier tracking and management system.
+- To optimize delivery routes using graph-based algorithms.
+- To manage parcels, delivery locations, and road networks.
+- To demonstrate the practical application of Data Structures and Algorithms.
+- To provide an interactive map-based interface for delivery visualization.
+- To analyze algorithm performance through benchmarking.
+
+## ✨ Key Features
+
+### 1. 📦 Parcel Management
+- Add and manage parcel information.
+- Maintain parcel details such as weight, priority, deadline, and destination.
+- Update parcel delivery status.
+- Organize delivery records.
+
+### 2. 🗺️ Interactive Map Visualization
+- Display warehouse and delivery locations on an interactive map.
+- Visualize delivery routes and road connections.
+- View location-based information.
+
+### 3. 📍 GPS Tracking
+- Capture courier location using browser geolocation when permission is granted.
+- Send GPS coordinates to the backend.
+- Demonstrate courier movement using simulated GPS tracking.
+
+### 4. 🧠 Route Optimization
+- Calculate optimized delivery sequences.
+- Use graph-based shortest-path techniques.
+- Consider parcel priority and weight during delivery planning.
+- Visualize the planned route.
+
+### 5. 📊 Algorithm Benchmarking
+- Analyze algorithm execution performance.
+- Generate benchmark data.
+- Compare algorithm performance for different input sizes.
+
+### 6. 🚦 Traffic-Aware Routing
+- Includes integration support for Google Maps Routes API.
+- Can request traffic-aware routes when a valid Google Maps API key is configured.
+
+---
+
+## ⚙️ Algorithms Implemented
+
+The project demonstrates the practical implementation of four important algorithms:
+
+| Algorithm | Purpose |
+|---|---|
+| Merge Sort | Sorts parcels based on selected criteria. |
+| 0/1 Knapsack | Helps select parcels within a given capacity constraint. |
+| Dijkstra's Algorithm | Calculates shortest paths in a weighted graph. |
+| Nearest Neighbour | Helps determine a practical sequence of delivery locations. |
+
+### Algorithm Applications
+
+**1. Merge Sort**
+
+A divide-and-conquer sorting algorithm used to organize parcel records efficiently.
+
+Time Complexity: `O(n log n)`
+
+**2. 0/1 Knapsack**
+
+A dynamic programming algorithm used to select parcels while respecting a maximum weight capacity.
+
+**3. Dijkstra's Algorithm**
+
+A shortest-path algorithm used to calculate minimum-distance paths between connected locations.
+
+**4. Nearest Neighbour**
+
+A greedy approach that selects the nearest unvisited delivery location to construct a delivery sequence.
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python, Flask |
+| Database | SQLite |
+| Map Integration | Leaflet, OpenStreetMap |
+| API Integration | Flask REST APIs, Google Maps Routes API (optional) |
+| Server | Gunicorn |
+| Deployment | Render |
+| Version Control | Git and GitHub |
+
+## 🏗️ Project Architecture
+
+The application follows a simple client-server architecture.
+
+1. **Frontend:** Provides the interactive user interface, map visualization, and user interactions.
+2. **Backend:** Flask handles application logic, API requests, parcel management, GPS data, and route optimization.
+3. **Database:** SQLite stores locations, roads, parcel records, and GPS information.
+4. **Algorithms:** Python modules implement sorting, optimization, and shortest-path calculations.
+5. **Deployment:** Render hosts the Flask application for public access.
+
+## 📂 Project Structure
+
+```text
+RouteWise-Pro/
+│
+├── app.py
+├── algorithms.py
+├── requirements.txt
+├── Procfile
+├── README.md
+│
+├── templates/
+│   └── index.html
+│
+├── static/
+│   ├── app.js
+│   └── style.css
+│
+└── data/
+    └── routewise.db
+```
+
+*Note: The database file is generated by the application when initialized, if it is not already present.*
+
+## 🚀 Installation and Setup
+
+Follow these steps to run the project locally.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Neha-ruthla/RouteWise-Pro.git
+```
+
+### Step 2: Navigate to the Project Folder
+
+```bash
+cd RouteWise-Pro
+```
+
+### Step 3: Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### Step 4: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 5: Run the Application
+
+```bash
+python app.py
+```
+
+### Step 6: Open in Browser
+
+```text
+http://127.0.0.1:5000
+```
+
+## 🌐 Live Deployment
+
+RouteWise Pro is deployed on **Render**.
+
+- **Live Application:** https://routewise-pro.onrender.com
+- **Deployment Platform:** Render
+- **Application Server:** Gunicorn
+- **Source Code:** GitHub
+
+The application is connected to the GitHub repository, allowing updates to be deployed through repository changes.
+
+## 🔮 Future Enhancements
+
+- Integration with a persistent cloud database.
+- Real-time courier tracking with continuous location updates.
+- Advanced delivery scheduling and time-window optimization.
+- Improved route optimization for multiple couriers.
+- Enhanced analytics and delivery performance reports.
+- Complete traffic-aware routing integration.
+
+## 🎓 Learning Outcomes
+
+Through this project, the following concepts were implemented and explored:
+
+- Practical implementation of Data Structures and Algorithms.
+- Graph representation and shortest-path algorithms.
+- Dynamic programming and greedy algorithms.
+- Python Flask backend development.
+- REST API development and integration.
+- SQLite database connectivity.
+- Interactive map integration.
+- GitHub version control and cloud deployment.
+
+## 👩‍💻 Author
+
+**Neha Ruthla**
+
+B.Tech – Computer Science and Engineering (AI & ML)
+
+Project: **RouteWise Pro – Smart Courier Tracking & Route Optimization System**
+
+---
+
+<p align="center">
+  ⭐ If you find this project interesting, consider giving it a star!
+  <br/>
+  <b>Built with Python, Algorithms, and Innovation.</b>
+</p>
