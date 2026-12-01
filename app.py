@@ -182,7 +182,7 @@ def traffic_route():
                    "X-Goog-FieldMask":"routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline"},timeout=20)
         r.raise_for_status(); return jsonify(r.json())
     except Exception as e: return jsonify(error=f"Traffic API request failed: {e}"),502
-
+init_db()
 if __name__=="__main__":
-    init_db()
+    
     app.run(host="0.0.0.0",port=5000,debug=True)
